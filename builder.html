@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexo Builder</title>
+
+<link rel="stylesheet" href="builder.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Build Your Dream PC</h1>
+
+<div class="builder-box">
+
+<!-- GPU -->
+
+<label>Graphics Card</label>
+
+<select id="gpu">
+
+<option value="200">RTX 3060</option>
+<option value="320">RTX 4070</option>
+<option value="450">RTX 4080</option>
+<option value="600">RTX 4090</option>
+
+</select>
+
+<!-- CPU -->
+
+<label>Processor</label>
+
+<select id="cpu">
+
+<option value="120">Ryzen 5</option>
+<option value="180">Ryzen 7</option>
+<option value="250">Ryzen 9</option>
+
+</select>
+
+<!-- RAM -->
+
+<label>RAM</label>
+
+<select id="ram">
+
+<option value="40">16GB</option>
+<option value="70">32GB</option>
+<option value="120">64GB</option>
+
+</select>
+
+<!-- PSU -->
+
+<label>Power Supply</label>
+
+<select id="psu">
+
+<option value="500">500W</option>
+<option value="750">750W</option>
+<option value="1000">1000W</option>
+
+</select>
+
+<!-- BUTTON -->
+
+<button onclick="checkBuild()">
+Check Build
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div class="result-box">
+
+<h2>Build Status</h2>
+
+<p id="power"></p>
+
+<p id="overclock"></p>
+
+<p id="performance"></p>
+
+</div>
+
+</div>
+
+<script src="builder.js"></script>
+
+<div class="specs-container">
+
+<!-- RIGHT -->
+
+<div class="spec-box">
+
+<h2>Features</h2>
+
+<ul>
+
+<li>Overclocking : Supported</li>
+<li>Wi-Fi : Included</li>
+<li>Bluetooth : 5.3</li>
+<li>USB-C : Available</li>
+<li>Power Supply : 850W</li>
+
+</ul>
+
+</div>
+
+<!-- LEFT -->
+
+<div class="spec-box">
+
+<h2>Details</h2>
+
+<ul>
+
+<li>Storage : 1TB SSD</li>
+<li>RAM Type : DDR5</li>
+<li>Motherboard Max RAM Speed : 7200MHz</li>
+<li>Cooling : Liquid Cooling</li>
+<li>RGB : Included</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="parts-section">
+
+<h2>Select Your Components</h2>
+
+<div class="parts-grid">
+
+<select>
+<option>RTX 3050</option>
+<option>RTX 4060</option>
+<option>RTX 4070</option>
+<option>RTX 4080</option>
+<option>RTX 4090</option>
+</select>
+
+<select>
+<option>Ryzen 5</option>
+<option>Ryzen 7</option>
+<option>Ryzen 9</option>
+<option>i5-14600K</option>
+<option>i9-14900K</option>
+</select>
+
+<select>
+<option>B650 Motherboard</option>
+<option>Z790 Motherboard</option>
+<option>X670E Motherboard</option>
+</select>
+
+<select>
+<option>16GB DDR5</option>
+<option>32GB DDR5</option>
+<option>64GB DDR5</option>
+</select>
+
+<select>
+<option>1TB SSD</option>
+<option>2TB SSD</option>
+<option>4TB SSD</option>
+</select>
+
+<select>
+<option>750W PSU</option>
+<option>850W PSU</option>
+<option>1000W PSU</option>
+</select>
+
+<select>
+<option>240MM Cooler</option>
+<option>360MM Cooler</option>
+<option>Air Cooler</option>
+</select>
+
+<select>
+<option>Lian Li Fans</option>
+<option>Corsair RGB Fans</option>
+<option>NZXT RGB Fans</option>
+</select>
+
+</div>
+
+
+
+</body>
+
+</html>

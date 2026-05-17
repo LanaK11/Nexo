@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexo</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="logo">
+<img src="logo.png" alt="Nexo Logo">
+</div>
+
+<nav>
+
+<a href="#Home">Home</a>
+<a href="#Services">Services</a>
+<a href="#Accessories">Accessories</a>
+<a href="#Contact">Contact</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+Build Your <span>Dream PC</span>
+</h1>
+
+<p>
+Modern gaming PC with the best price to performance experience.
+Fast shipping, premium support, and futuristic setups.
+</p>
+
+<div class="buttons">
+
+<a href="builder.html" class="btn">
+Get Started
+</a>
+
+
+<a href="explore.html" class="btn2">
+Explore
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img
+src="nexo1.jpg"
+alt=""
+>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<h2>
+Why Choose Nexo?
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-microchip"></i>
+
+<h3>
+Custom Builds
+</h3>
+
+<p>
+Build your perfect setup easily.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+<h3>
+Fast Shopping
+</h3>
+
+<p>
+Worldwide safe delivery.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>
+24/7 Support
+</h3>
+
+<p>
+Personal assistant for every customer.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery">
+
+<h2>
+Gaming Setups
+</h2>
+
+<div class="gallery-box">
+
+<img src="nexo2.jpg">
+
+<img src="nexo3.jpg">
+
+<img src="nexo4.jpg">
+
+</div>
+
+</section>
+
+
+
+<div class="chat-toggle" onclick="toggleChat()">
+💬
+</div>
+
+<div class="chatbot" id="chatbot">
+
+<div class="chat-header">
+Nexo Assistant
+</div>
+
+<div class="chat-messages" id="chatMessages">
+
+<div class="bot-message">
+Hey 👋<br>
+What will you use your PC for?
+</div>
+
+</div>
+
+<div class="chat-input">
+
+<input
+type="text"
+id="userInput"
+placeholder="Type here..."
+>
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let step = 0;
+
+function toggleChat(){
+
+let bot =
+document.getElementById("chatbot");
+
+bot.classList.toggle("active");
+
+}
+
+function addMessage(text, sender){
+
+let messages =
+document.getElementById("chatMessages");
+
+let div =
+document.createElement("div");
+
+div.classList.add(sender);
+
+div.innerHTML = text;
+
+messages.appendChild(div);
+
+messages.scrollTop =
+messages.scrollHeight;
+
+}
+
+function sendMessage(){
+
+let input =
+document.getElementById("userInput");
+
+let text =
+input.value;
+
+if(text.trim() === "") return;
+
+addMessage(text,"user-message");
+
+input.value = "";
+
+setTimeout(() => {
+
+botReply(text);
+
+},700);
+
+}
+
+function botReply(text){
+
+text = text.toLowerCase();
+
+if(step === 0){
+
+if(
+text.includes("gaming") ||
+text.includes("games")
+){
+
+addMessage(
+"🔥 Great choice.<br>What's your budget?",
+"bot-message"
+);
+
+step = 1;
+
+}
+
+else if(
+text.includes("design") ||
+text.includes("editing") ||
+text.includes("programming")
+){
+
+addMessage(
+"💻 Awesome.<br>Do you use heavy programs like Blender or After Effects?",
+"bot-message"
+);
+
+step = 2;
+
+}
+
+else{
+
+addMessage(
+"👀 Tell me if you want Gaming, Design, or Programming setup.",
+"bot-message"
+);
+
+}
+
+}
+
+else if(step === 1){
+
+addMessage(
+"🎮 I recommend:<br><br>RTX 4070<br>Ryzen 7<br>32GB RAM<br>1TB SSD",
+"bot-message"
+);
+
+step = 0;
+
+}
+
+else if(step === 2){
+
+if(
+text.includes("yes")
+){
+
+addMessage(
+"🚀 Recommended Build:<br><br>RTX 4080<br>Ryzen 9<br>64GB DDR5<br>2TB SSD",
+"bot-message"
+);
+
+}
+
+else{
+
+addMessage(
+"💡 Recommended Build:<br><br>RTX 4060<br>Ryzen 7<br>32GB RAM",
+"bot-message"
+);
+
+}
+
+step = 0;
+
+}
+
+}
+
+</script>
+<section class="services" id="Services">
+
+<h2>Our Services</h2>
+
+<div class="service-cards">
+
+<div class="service-box">
+
+<h3>PC Cleaning</h3>
+
+<p>
+Deep cleaning for dust, airflow optimization,
+and thermal maintenance.
+</p>
+
+</div>
+
+<div class="service-box">
+
+<h3>Performance Tweaking</h3>
+
+<p>
+Boost FPS and reduce system load with advanced tweaks.
+</p>
+
+</div>
+
+<div class="service-box">
+
+<h3>PC Building</h3>
+
+<p>
+Professional custom PC assembly with cable management.
+</p>
+
+</div>
+
+<div class="service-box">
+
+<h3>PC Repair</h3>
+
+<p>
+Hardware diagnostics and repair solutions.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="accessories" id="Accessories">
+
+<h2>Accessories</h2>
+
+<div class="accessories-grid">
+
+<div class="acc-box">
+<img src="Gaming Headsets.jpg">
+<h3>Gaming Headsets</h3>
+</div>
+
+
+<div class="acc-box">
+<img src="Gaming Keyboards.jpg">
+<h3>Gaming Keyboards</h3>
+</div>
+
+<div class="acc-box">
+<img src="Gaming Mic.jpg">
+<h3>Gaming Mic</h3>
+</div>
+
+<div class="acc-box">
+<img src="Mouse Pads.jpg">
+<h3>Mouse Pads</h3>
+</div>
+
+</div>
+
+</section>
+<!-- FOOTER -->
+
+<footer>
+
+
+
+<h3>NEXO</h3>
+
+<p>
+Next Generation Gaming Experience
+</p>
+
+<div class="socials">
+
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-discord"></i>
+<i class="fa-brands fa-tiktok"></i>
+<p> Made By Lana 11 </p>
+</div>
+</footer>
+
+
+
+</body>
+</html>
